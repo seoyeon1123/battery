@@ -1,0 +1,76 @@
+[
+ {
+  "slug": "botley-2",
+  "n": "봇리 2.0",
+  "alias": "봇리|Botley",
+  "b": [
+   [
+    "로봇 본체",
+    "AAA",
+    3
+   ],
+   [
+    "조종기",
+    "AAA",
+    2
+   ]
+  ],
+  "q": "baby-educational-toys-best-coding-toys-2",
+  "s": [
+   "러닝리소스 봇리 2.0 설명서",
+   "https://manualslib.mx/manual/309479/Learning-Resources-Botley-2-0.html?page=4"
+  ]
+ },
+ {
+  "slug": "coding-critters",
+  "n": "코딩 크리터스",
+  "alias": "코딩 ?크리[터처]|Coding Critters",
+  "b": [
+   [
+    "강아지 로봇",
+    "AAA",
+    3
+   ]
+  ],
+  "q": "baby-educational-toys-best-coding-toys-2",
+  "s": [
+   "코딩 크리터스 안내서",
+   "https://lot.ahml.info/Coding%20Critters%20Guide.pdf"
+  ]
+ },
+ {
+  "slug": "piano-gym",
+  "n": "피아노 아기체육관",
+  "alias": "피셔프라이스[^.\\n]{0,24}(?:체육관|피아노)|킥 ?앤 ?플레이",
+  "b": [
+   [
+    "피아노",
+    "AA",
+    3
+   ]
+  ],
+  "q": "baby-toys-best-general",
+  "s": [
+   "피셔프라이스 BLR98 설명서",
+   "https://manualmachine.com/fisherprice/blr98/1994392-instruction-sheet"
+  ],
+  "x": "모델마다 다를 수 있어 뒷면의 모델 번호를 확인해 주세요. HNT98은 AA 2개입니다"
+ },
+ {
+  "slug": "tiny-love-mobile",
+  "n": "타이니러브 모빌",
+  "alias": "타이니 ?러브[^.\\n]{0,12}모빌|Tiny Love[^.\\n]{0,20}(?:모빌|mobile)",
+  "b": [
+   [
+    "음악 상자",
+    "C",
+    3
+   ]
+  ],
+  "q": "baby-toys-best-general",
+  "s": [
+   "타이니러브 수더앤그루브 설명서",
+   "https://tinylove.com/wp-content/uploads/2025/01/E3056IS067-0F_SG-TPT-Mobile.pdf"
+  ]
+ }
+]

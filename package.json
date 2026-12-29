@@ -1,0 +1,1 @@
+{"name": "battery-not-included", "private": true, "type": "module", "scripts": {"build": "node scripts/build.mjs", "fetch": "node scripts/fetch-genrank.mjs"}, "devDependencies": {"esbuild": "0.25.10"}}
