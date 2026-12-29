@@ -5,10 +5,10 @@
 const stage=$('stage'),world=$('world'),toyEl=$('toy'),tray=$('tray'),fx=$('fx'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tallQ=matchMedia('(max-aspect-ratio:13/10)');
 // at 물건 자리, tag 이름표 자리, hit 누르는 자리[x,y,너비,높이]
 const V={w:{W:1376,H:774,hand:[165,184,40],toy:[604,640,1],tray:[826,636,.54],
-  dev:[{at:[328,448],tag:[335,474],hit:[[222,232,310,215],[285,430,90,40]]},{at:[1062,262],tag:[1112,292],hit:[[1005,195,125,105]]},{at:[165,184],tag:[165,262],hit:[[98,112,134,146]]},{at:[909,350],tag:[985,400],hit:[[855,292,108,146]]},{at:[424,612],tag:[402,522],hit:[[306,575,192,82]]}]},
+  dev:[{at:[328,448],tag:[335,474],hit:[[222,232,310,215],[285,430,90,40]]},{at:[1062,262],tag:[1112,292],hit:[[1005,195,125,105]]},{at:[165,184],tag:[165,262],hit:[[98,112,134,146]]},{at:[909,350],tag:[985,400],hit:[[855,292,108,146]]},{at:[424,612],tag:[266,588],hit:[[306,575,192,82]]}]},
  p:{W:774,H:1376,hand:[147,467,28],toy:[330,985,1.12],tray:[512,1092,.74],
-  dev:[{at:[100,765],tag:[98,812],hit:[[14,540,256,215],[50,740,110,55]]},{at:[708,590],tag:[690,436],hit:[[640,505,134,120]]},{at:[147,467],tag:[147,528],hit:[[88,402,118,128]]},{at:[596,680],tag:[598,762],hit:[[540,630,114,150]]},{at:[688,872],tag:[684,950],hit:[[605,840,166,130]]}]}};
-V.s={...V.p,toy:[330,952,1.02],tray:[500,1034,.66],dev:V.p.dev.map((d,i)=>i===4?{...d,tag:[690,916]}:d)};
+  dev:[{at:[100,765],tag:[98,812],hit:[[14,540,256,215],[50,740,110,55]]},{at:[708,590],tag:[690,436],hit:[[640,505,134,120]]},{at:[147,467],tag:[147,528],hit:[[88,402,118,128]]},{at:[596,680],tag:[598,762],hit:[[540,630,114,150]]},{at:[688,872],tag:[690,910],hit:[[605,840,166,130]]}]}};
+V.s={...V.p,toy:[330,952,1.02],tray:[500,1034,.66],dev:V.p.dev.map((d,i)=>i===4?{...d,tag:[690,898]}:d)};
 const TALL={'봇리 2.0':268,'코딩 크리터스':232,'피아노 아기체육관':226,'타이니러브 모빌':292};
 // 받침 그림 속 구멍 자리 [가운데 x, y, 반지름 x, y] (원본 단위)
 const TRAY={2:{w:278,h:144,c:[[91,42,40,17],[185,66,42,18]]},3:{w:354,h:160,c:[[87,41,40,16],[174,61,39,16],[267,84,41,17]]}},BIG={AAA:1,AA:1.1,C:1.28};
@@ -32,7 +32,7 @@ function place(){const m=v===V.w?'w':'p';world.querySelectorAll('[data-g]').forE
 function mkToy(){const t=toys[S.t],h=TALL[t.n]*v.toy[2],im=toyEl.querySelectorAll('img');if(t.i&&im[0].getAttribute('src')!==t.i[0]){im[0].src=t.i[0];im[1].src=t.i[1]}
  px(toyEl,{left:v.toy[0],top:v.toy[1],width:h*t.r,height:h});toyEl.dataset.t=S.t;
  // 받침: 칸마다 한 벌. 건전지는 구멍 안쪽부터 솟아 보이도록 잘라 그린다
- tray.innerHTML='';const T0=v.tray[0]+(t.b.length>1?v===V.w?24:-36:0);slots=t.b.map((b,i)=>{const n=b[2]>2?3:2,q={...TRAY[n]};q.s=v.tray[2]*BIG[b[1]]*(t.b.length>1?.8:1);const e=document.createElement('div');e.className='base';px(e,{width:q.w*q.s,height:q.h*q.s,left:T0-q.w*q.s/2+(i-(t.b.length-1)/2)*q.w*q.s*1.1,top:v.tray[1]-q.h*q.s});e.innerHTML=`<img src="${tray.dataset['t'+n]}" alt="">`;tray.append(e);
+ tray.innerHTML='';const T0=v.tray[0]+(t.b.length>1?v===V.w?24:v===V.s?-58:-44:0);slots=t.b.map((b,i)=>{const n=b[2]>2?3:2,q={...TRAY[n]};q.s=v.tray[2]*BIG[b[1]]*(t.b.length>1?.8:1);const e=document.createElement('div');e.className='base';px(e,{width:q.w*q.s,height:q.h*q.s,left:T0-q.w*q.s/2+(i-(t.b.length-1)/2)*q.w*q.s*1.1,top:v.tray[1]-q.h*q.s});e.innerHTML=`<img src="${tray.dataset['t'+n]}" alt="">`;tray.append(e);
   const cells=q.c.slice(0,b[2]).map(c=>{const p=slot(q,c),o=document.createElement('div');p.x+=T0-v.tray[0]+(i-(t.b.length-1)/2)*q.w*q.s*1.1;const bw=p.r*1.72,bh=bw*2.14;o.className='hole';px(o,{left:p.x-p.r,top:p.y+p.ry-bh*1.7,width:p.r*2,height:bh*1.7,borderRadius:`0 0 ${p.r}px ${p.r}px / 0 0 ${p.ry}px ${p.ry}px`});tray.append(o);return{o,p,bw,bh,on:false}});return{e,cells}});inb=t.b.map(()=>-1);ver=t.b.map(()=>++turn);
  $('bt').innerHTML=t.b.map((x,i)=>`<span id="bt${i}">${x[0]} <b>${x[1]} ${x[2]}개</b></span>`).join('');shown=S.t}
 const bimg=(w,h)=>{const m=new Image();m.src=tray.dataset.b;m.alt='';px(m,{width:w,height:h});return m};
