@@ -5,7 +5,7 @@ const SITE=(process.env.SITE_URL||'http://localhost:8080').replace(/\/$/,''),BAS
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const toys=js('data/toys.json');let G=null;try{G=js('data/genrank.json')}catch{console.warn('GenRank 데이터 없음: 안내 문구로 대신합니다')}
 const sum=q=>Object.entries(q.reduce((r,[,t,c])=>(r[t]=(r[t]||0)+c,r),{})).map(([t,c])=>`${t} ${c}개`).join(', ');
-const josa=(w,a,c)=>w+((w.charCodeAt(w.length-1)-44032)%28>0?a:c);
+const josa=(w,a,c)=>w+(/[013678]$/.test(w)||(w.charCodeAt(w.length-1)-44032)%28>0?a:c);
 const week=G&&new Date(G.week+'T00:00:00Z').toLocaleDateString('ko-KR',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'});
 const need=t=>`${t.n}에는 ${sum(t.b)}가 필요합니다. ${t.b.map(b=>b.join(' ')+'개').join(', ')}입니다.`;
 const src=t=>`출처: <a href="https://www.genrank.com/ko-kr/q/${t.q}">GenRank.com</a>, ${week} 주 답변.`;

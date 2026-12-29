@@ -3,7 +3,7 @@ const dev=[{n:'TV 리모컨',stop:'TV를 못 켜요'},{n:'헤드랜턴',stop:'�
 const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),toys=D.toys,KEY='battery-home';
 let S={t:D.t,on:[],h:[['AAA',2],['AAA',3],['AA',1],['AA',3],['AA',2]],m:''};
 try{const h=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(h)&&h.length===5&&h.every(x=>['AAA','AA','C'].includes(x[0])&&x[1]>0&&x[1]<5))S.h=h}catch{}
-const josa=(w,a,c)=>w+((w.charCodeAt(w.length-1)-44032)%28>0?a:c);
+const josa=(w,a,c)=>w+(/[013678]$/.test(w)||(w.charCodeAt(w.length-1)-44032)%28>0?a:c);
 const T=()=>toys[S.t],bays=()=>T().b.map((_,i)=>S.on.find(x=>x[1]===i)?.[0]??-1);
 const sum=q=>Object.entries(q.reduce((r,[,t,c])=>(r[t]=(r[t]||0)+c,r),{})).map(([t,c])=>t+' '+c+'개').join(', ');
 const sets=q=>q.map(x=>x[0]+' 칸에 '+x[1]+' '+x[2]+'개 한 벌').join(', ');

@@ -78,3 +78,5 @@ header{position:absolute;left:28px;top:22px;pointer-events:none;text-shadow:0 2p
 @media(min-width:761px) and (min-aspect-ratio:33/20){h1 br{display:none}}
 @media(min-width:761px) and (max-width:1240px){.down{display:none}}
 @media(max-width:760px){#back:has(li+li){flex-wrap:nowrap;gap:3px!important}#back:has(li+li) button{font-size:0!important;padding:0 5px!important;white-space:nowrap}#back:has(li+li) b{font-size:13px}#back:has(li+li) i{margin-left:5px!important}}
+/* 연달아 눌러도 화면이 확대되지 않게 한다. 두 손가락 확대는 그대로 된다 */
+html,body,body *{touch-action:manipulation}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

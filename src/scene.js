@@ -21,8 +21,11 @@ function beep(f,d=.12,ty='sine',g0=.09,to=f,at=0){if(mute||!navigator.userActiva
 const snd={out:()=>beep(520,.1,'triangle',.08,860),plug:i=>{beep(170,.09,'square',.045,90);beep(620+i*110,.13,'triangle',.08)},off:()=>beep(320,.4,'sawtooth',.03,60),no:()=>{beep(190,.12,'square',.04,150);beep(150,.18,'square',.04,110,.12)},on:()=>[523,659,784,1047,1319].forEach((f,i)=>beep(f,.26,'triangle',.08,f,i*.085)),back:()=>beep(760,.16,'triangle',.07,420)};
 const px=(e,o)=>{for(const n in o)e.style[n]=typeof o[n]==='number'?o[n]+'px':o[n]};
 // 방 그림이 화면을 채우도록 크기를 맞춘다. 아래 바에 장난감이 가려지지 않게 높이를 정한다
-function size(){W=stage.clientWidth;H=stage.clientHeight;const t=tallQ.matches,hud=stage.querySelector('.hud').offsetTop,nav=$('toys'),top=nav.offsetTop+nav.offsetHeight,n=t?(hud-top-70<W*1.008?V.s:V.p):V.w;stage.classList.toggle('tall',t);stage.classList.toggle('short',n===V.s);if(n!==v||!slots.length){v=n;place()}
- if(t){k=Math.max(W/752,Math.min(W/700,H/v.H));ox=Math.min(0,Math.max(W-v.W*k,W-770*k));const a=(v===V.s?408:392)*k,b=(v===V.s?1058:1150)*k,bot=hud-$('say').offsetHeight-18;oy=Math.round((top+bot)/2-(a+b)/2);if(oy+a<top)oy=bot-b;if(oy+v.H*k<H&&oy+v.H*k>H-60)oy=H-v.H*k}
+// 휴대폰은 주소창이 접히고 펴질 때 화면 높이가 바뀐다. 처음 높이를 지켜 방이 커졌다 작아지지 않게 한다
+const touch=matchMedia('(pointer:coarse)');let lockW=0,lockH=0;
+function lock(){if(!touch.matches){stage.style.height='';lockW=0;return}const w=innerWidth,h=innerHeight;if(w===lockW&&Math.abs(h-lockH)<lockH*.25)return;lockW=w;lockH=h;stage.style.height='';stage.style.height=stage.clientHeight+'px'}
+function size(){lock();W=stage.clientWidth;H=stage.clientHeight;const t=tallQ.matches,hud=stage.querySelector('.hud').offsetTop,nav=$('toys'),top=nav.offsetTop+nav.offsetHeight,n=t?(hud-top-70<W*1.008?V.s:V.p):V.w;stage.classList.toggle('tall',t);stage.classList.toggle('short',n===V.s);if(n!==v||!slots.length){v=n;place()}
+ if(t){k=W/745;ox=Math.min(0,Math.max(W-v.W*k,W-770*k));const a=(v===V.s?408:392)*k,b=(v===V.s?1058:1150)*k,bot=hud-$('say').offsetHeight-18;oy=Math.round((top+bot)/2-(a+b)/2);if(oy+a<top)oy=bot-b;if(oy+v.H*k<H&&oy+v.H*k>H-60)oy=H-v.H*k}
  else{k=Math.max(W/v.W,H/v.H)*1.012;ox=Math.min(0,Math.max(W-v.W*k,W/2-(W/k<1180?622:688)*k));oy=Math.min(0,Math.max(H-v.H*k,hud-650*k))}
  px(world,{width:v.W,height:v.H,transform:`translate(${ox}px,${oy}px) scale(${k})`});world.classList.toggle('fade',oy>0||oy+v.H*k<H-1);tags()}
 const slot=(q,c)=>{const x=(c[0]-q.w/2),y=c[1]-q.h;return{x:v.tray[0]+x*q.s,y:v.tray[1]+y*q.s,r:c[2]*q.s,ry:c[3]*q.s}};
@@ -40,7 +43,7 @@ function put(c,drop){const m=bimg(c.bw,c.bh);px(m,{left:c.p.r-c.bw/2,bottom:-c.b
 function spark(x,y,n,far,big=5){if(calm)return;for(let i=0;i<n;i++){const s=document.createElement('i'),a=Math.random()*6.283,d=far*(.4+Math.random()*.6),r=big*(.6+Math.random());s.className='spk';px(s,{left:x,top:y,width:r,height:r});fx.append(s);const X=Math.cos(a)*d,Y=Math.sin(a)*d*.8-far*.35;s.animate([{transform:'none',opacity:1},{transform:`translate(${X}px,${Y}px)`,opacity:1,offset:.6},{transform:`translate(${X*1.1}px,${Y+far*.35}px) scale(.3)`,opacity:0}],{duration:650+Math.random()*500,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=()=>s.remove()}}
 // 건전지가 물건에서 받침까지 포물선으로 날아간다
 function launch(c,d,j,into,wait,done){const a=v.dev[d].at,dst=[c.p.x,c.p.y-c.bh*.45],f=into?a:dst,z=into?dst:a,m=bimg(c.bw,c.bh),up=into?190:130,n=14,e=q=>q<.5?2*q*q:1-(2-2*q)**2/2;m.className='bfly';if(into)air(1);px(m,{left:-c.bw/2,top:-c.bh/2});fx.append(m);
- m.animate(Array.from({length:n+1},(_,i)=>{const q=i/n,p=e(q);return{transform:`translate(${f[0]+(z[0]-f[0])*p}px,${f[1]+(z[1]-f[1])*p-Math.sin(q*Math.PI)*up}px) rotate(${(into?1-p:p)*-400}deg) scale(${1+Math.sin(q*Math.PI)*.75})`,opacity:into||i<n?1:0}}),{duration:into?760:560,delay:wait,fill:'both'}).onfinish=()=>{m.remove();if(into)air(-1);done&&done()}}
+ m.animate(Array.from({length:n+1},(_,i)=>{const q=i/n,p=e(q);return{transform:`translate(${f[0]+(z[0]-f[0])*p}px,${f[1]+(z[1]-f[1])*p-Math.sin(q*Math.PI)*up}px) rotate(${(into?1-p:p)*-400}deg) scale(${1+Math.sin(q*Math.PI)*.3})`,opacity:into||i<n?1:0}}),{duration:into?760:560,delay:wait,fill:'both'}).onfinish=()=>{m.remove();if(into)air(-1);done&&done()}}
 const land=()=>slots.every(b=>b.cells.every(c=>c.on));
 // 상태가 바뀐 칸만 골라 움직인다. 계산은 하지 않고 S를 그대로 따른다
 function sync(still){if(shown!==S.t){mkToy();still=true}if(calm)still=true;const f=bays();
@@ -61,11 +64,11 @@ const pin=(b,x,y,up)=>{const w=b.offsetWidth,h=b.offsetHeight;b.style.transform=
 function tags(){v.dev.forEach((d,i)=>pin($('d'+i),...d.tag));const y=$('say');if(v!==V.w)y.style.transform=`translate(${Math.round((W-y.offsetWidth)/2)}px,${stage.querySelector('.hud').offsetTop-y.offsetHeight-10}px)`;else pin(y,v.toy[0],v.toy[1]-toyEl.offsetHeight-14,true);
  slots.forEach((B,i)=>{const e=$('bt'+i);e&&v!==V.w?pin(e,B.e.offsetLeft+B.e.offsetWidth/2,v.tray[1]+4):(z=>pin(e,z.offsetLeft+z.offsetWidth+14+e.offsetWidth/k/2,v.tray[1]-(slots.length>1?62:46)+i*30/k))(slots[slots.length-1].e)})}
 $('tags').innerHTML=dev.map((d,i)=>`<button type="button" id="d${i}" data-d="${i}"><span>${d.n}</span><span class="q"></span></button>`).join('')+'<div id="bt"></div>';
-if(matchMedia('(hover:hover)').matches&&!calm)stage.addEventListener('pointermove',e=>{stage.style.setProperty('--mx',(e.clientX/W-.5).toFixed(3));stage.style.setProperty('--my',(e.clientY/H-.5).toFixed(3))});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!calm)stage.addEventListener('pointermove',e=>{stage.style.setProperty('--mx',(e.clientX/W-.5).toFixed(3));stage.style.setProperty('--my',(e.clientY/H-.5).toFixed(3))});
 const hov=e=>{const d=e.target.closest?.('[data-d]')?.dataset.d;dev.forEach((_,i)=>$('d'+i).classList.toggle('hov',String(i)===d))};stage.addEventListener('pointerover',hov);
 const mb=$('mute'),ml=()=>{mb.setAttribute('aria-pressed',!mute);mb.textContent=mute?'소리 꺼짐':'소리 켜짐'};mb.addEventListener('click',()=>{mute=!mute;try{localStorage.setItem('battery-mute',mute?'1':'0')}catch{}ml();if(!mute)snd.plug(1)});ml();
 setInterval(()=>{if(!off(2)&&!document.hidden)$('hand').style.transform=`scaleX(.93) rotate(${new Date().getSeconds()*6}deg)`},1000);
-rows();size();draw();size();new ResizeObserver(size).observe(stage);document.fonts?.ready.then(size);
+rows();size();draw();size();new ResizeObserver(size).observe(stage);addEventListener('resize',size);document.fonts?.ready.then(size);
 /*PV*/
 /*TEST*/
 if(window.TEST)window.TEST({S,draw,tap,need,T,dev,G});
